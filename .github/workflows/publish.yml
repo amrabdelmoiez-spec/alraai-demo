@@ -1,0 +1,18 @@
+name: publish-apk
+on:
+  push:
+    paths: ['.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions: {contents: write, actions: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: Alraai-apk, path: dl, run-id: '50049946206', github-token: '${{ github.token }}'}
+      - run: |
+          mkdir -p apk && cp dl/*.apk apk/Alraai-v1.apk
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add apk/Alraai-v1.apk && git commit -m "Add Alraai-v1.apk" && git push
